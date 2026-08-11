@@ -1,0 +1,33 @@
+.taskCardContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+.taskCardContainer div {
+    margin: 5px;
+    padding: 5px;
+}
+
+.taskCardContainerHeader {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e0e3e5;
+    margin: 8px;
+}
+
+.taskCardContainerHeader div {
+    margin: 0;
+    padding: 0;
+}
+
+.taskCardContainerHeader span {
+    margin: 5px;
+    font-size: small;
+    font-weight: 600;
+    background-color: #e0e3e5;
+    border-radius: 20px;
+    padding: 2px 5px;
+}   

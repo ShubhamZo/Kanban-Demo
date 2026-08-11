@@ -1,0 +1,12 @@
+
+.timeContainer {
+    display: flex;
+    align-items: center;
+}
+
+.time {
+    margin-left: auto;
+    padding-right: 10px;
+    color: #777587;
+    font-size: small;
+}
