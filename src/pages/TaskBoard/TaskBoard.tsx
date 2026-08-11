@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import { TaskCard } from '../../components/TaskCard/TaskCard'
+import { Modal } from '../../components/Modal/Modal'
+import { AddTaskForm } from '../../components/Forms/AddTaskForm'
 import './TaskBoard.css'
 import type { JobType } from '../../types/types'
 
 export const TaskBoard = () => {
 
+    const [showAddTaskModal, setShowAddTaskModal] = useState(false);
+
     const handleAddTask = () => {
-        alert("Add Task Clicked")
+        setShowAddTaskModal(true)
     }
 
     const jobList: JobType[] = [
@@ -66,6 +71,13 @@ export const TaskBoard = () => {
 
     return (
         <>
+            {
+                showAddTaskModal && (
+                    <Modal title="Add Task" onClose={() => setShowAddTaskModal(false)}>
+                        <AddTaskForm />
+                    </Modal>
+                )
+            }
             <div className="headerTaskBoard">
                 <h2 className="headerTitle">Task Board</h2>
                 <button className="headerButton" onClick={handleAddTask}>+ Add Task</button>

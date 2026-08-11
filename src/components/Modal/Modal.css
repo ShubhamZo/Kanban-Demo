@@ -1,0 +1,66 @@
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(25, 28, 30, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modalContainer {
+    width: 500px;
+    max-width: 90%;
+    border-radius: 12px;
+    background-color: #fff;   
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modalHeader {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #C7C4D8;
+}
+
+.modalHeader button {
+    color: #464555;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modalCOntent {
+    padding: 24px 24px;
+}
+
+.modalFooter {
+    display: flex;
+    flex-direction: row-reverse;
+    padding: 16px 24px;
+    background-color: rgba(242, 244, 246, 0.5);
+    border-top: 1px solid rgba(199, 196, 216, 0.5) ;
+    gap: 12px;
+}
+
+.modalFooter button {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.cancelButton {
+    background: transparent;
+    color: #3525cd;
+}
+
+.submitButton {
+    background-color: #3525cd;
+    color: #fff;
+    border-radius: 8px;
+}
+
+
+
