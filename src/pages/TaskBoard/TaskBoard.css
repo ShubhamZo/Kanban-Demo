@@ -7,8 +7,9 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    padding: 12px 20px;
     border-bottom: 1px solid #e6e6e6;
-    
+    box-sizing: border-box;
 }
 
 .headerButton {
@@ -20,6 +21,7 @@
     display: flex;
     align-items:start;
     margin: 20px;
+    padding-bottom: 62px;
 }
 
 .taskContainer  {

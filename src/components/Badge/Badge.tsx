@@ -1,9 +1,10 @@
-import './Priority.css'
+import './Badge.css'
+import  iconDot from '../../assets/IconDot.png'
 
 type PriorityPropsType = {
     priority: 'high' | 'medium' | 'low'
 }
-export const Priority = (props: PriorityPropsType) => {
+export const Badge = (props: PriorityPropsType) => {
 
     let priority;
     if (props.priority === 'high')

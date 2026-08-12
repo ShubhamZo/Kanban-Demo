@@ -1,6 +1,6 @@
 .emptyTaskContainer {
     background-color: rgba(255, 255, 255, 0.5);
-    border: 2px #C7C4D8 dashed;
+    border: 2px var(--color-cancel) dashed;
     border-radius: 8px;
     height: 150px;
     color: #b6b6b6;
@@ -13,6 +13,6 @@
 .emptyTaskContainer span {
     font-weight: bold;
     background-color: #E6E8EA;
-    border-radius: 20px;
+    border-radius: 9999px;
     padding: 12px
 }

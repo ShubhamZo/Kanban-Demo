@@ -12,6 +12,7 @@ type JobPropsType = {
 export const Job = (props : JobPropsType) => {
     return (
         <div className="jobContainer">
+            
             <h3 className="header jobTitle">{props.jobList.jobTitle}</h3>
             <p className="jobDescription">{props.jobList.jobDescription}</p>
         </div>

@@ -7,6 +7,6 @@
 .time {
     margin-left: auto;
     padding-right: 10px;
-    color: #777587;
+    color: var(--color-text-tertiary);
     font-size: small;
 }

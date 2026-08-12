@@ -1,0 +1,14 @@
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.topBarHeader {
+    margin: 0;
+}
+
+.actionButton {
+    margin: 0;
+}

@@ -1,0 +1,28 @@
+.priorityContainer {
+    display: flex;
+    align-items: center;
+    padding: 10px 10px;
+}
+
+.priority {
+    border-radius: 5px;
+    padding: 3px 8px;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.priorityHigh {
+    background-color: var(--color-priority-high);
+    color: var(--color-text-high);
+}
+
+.priorityMedium {
+    background-color: var(--color-priority-medium);
+    color: var(--color-text-medium);
+}
+
+.priorityLow {
+    background-color: var(--color-priority-low);
+    color: var(--color-text-low);
+}
+
