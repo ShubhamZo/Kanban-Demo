@@ -3,5 +3,5 @@
 }
 
 .jobDescription {
-    color: 464555;
+    color: var(--color-text-secondary);
 }
