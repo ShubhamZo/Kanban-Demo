@@ -1,11 +1,30 @@
 import iconPlus from '../../assets/iconPlus.svg'
+import { AddTaskForm } from '../AddTaskForm/AddTaskForm'
+import { Modal } from '../Modal/Modal'
 import './TopBar.css'
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 
 export const TopBar = () => {
+
+    const [showModal, setShowModal] = useState(false)
+
+    const handleAddTask = () => {
+        setShowModal(true)
+    }
     return (
-        <div className="topBar">
-            <h2 className="topBarHeader">Task Board</h2>
-            <button className="actionButton"><img src={iconPlus} />Add Task</button>
-        </div>
+        <>
+            {
+                showModal && createPortal(
+                    (<Modal title='Add Task' onClose={() => setShowModal(false)}>
+                        <AddTaskForm onClose={() => setShowModal(false)}/>
+                    </Modal>), document.getElementById("modal-root")!
+                )
+            }
+            <div className="topBar">
+                <h2 className="topBarHeader">Task Board</h2>
+                <button className="actionButton" onClick={handleAddTask}><img src={iconPlus} />Add Task</button>
+            </div>
+        </>
     )
 }

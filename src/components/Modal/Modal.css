@@ -1,0 +1,37 @@
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(25, 28, 30, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modalContainer {
+    width: 500px;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(149, 130, 255, 0.3);
+    padding: 16px 24px;
+}
+
+.modalHeader h3 {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
+}
+
+.modalHeader button {
+    padding: 4px 4px 4px 10px;
+    background: transparent;
+}
+
+.modalContent {
+    padding: 24px;
+}
