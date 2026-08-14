@@ -33,6 +33,13 @@ body {
     white-space: nowrap;
 }
 
+.actionDelete {
+    border: 1px solid #Ba1a1a;
+    border-radius: 8px;
+    color: #ba1a1a;
+    align-items: center;
+}
+
 .header {
     color: #191c1e;
 }

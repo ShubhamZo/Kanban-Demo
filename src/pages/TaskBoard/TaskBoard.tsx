@@ -20,7 +20,7 @@ export const TaskBoard = () => {
     return (
         <>
             <div className="headerTaskBoard">
-                <TopBar />
+                <TopBar/>
             </div>
             <div className='taskBoardContainer'>
                 <div className='taskContainer'>
