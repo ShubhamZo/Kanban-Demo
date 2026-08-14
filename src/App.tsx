@@ -1,9 +1,13 @@
 import { TaskBoard } from "./pages/TaskBoard/TaskBoard"
+import { TaskProvider } from "./Context/TaskProvider"
 
 function App() {
 
   return (
-   <TaskBoard />
+    <TaskProvider>
+      <TaskBoard />
+    </TaskProvider>
+
   )
 }
 

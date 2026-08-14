@@ -35,7 +35,7 @@
     display: flex;
     padding: 12px;
     border-bottom: 1px solid #e0e3e5;
-
+    margin-bottom: 10px;
 }
 
 .columnHeading {
