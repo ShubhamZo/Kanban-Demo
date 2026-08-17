@@ -5,7 +5,7 @@ type JobPropsType = {
         jobId: number;
         jobTitle: string;
         jobDescription: string;
-        priority: 'high' | 'medium' | 'low'
+        priority: 'high' | 'medium' | 'low';
     }
 };
 

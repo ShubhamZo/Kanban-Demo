@@ -16,10 +16,11 @@ type addTaskPropsType = {
 export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
 
     const context = useContext(TaskContext);
-    if(!context) throw new Error("error from addTaskForm");
+    if (!context) throw new Error("error from addTaskForm");
 
     const { dispatch } = context;
 
+    const [user, setUser] = useState("");
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [status, setStatus] = useState<TaskStatus | ''>('');
@@ -100,7 +101,6 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
                             )
                         }
                     </div>
-
                     <div className="formDescription">
                         <div className="formLabel">
                             <Label htmlFor='description'>Description</Label>
