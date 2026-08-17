@@ -1,6 +1,5 @@
-import { useState, useReducer, type ReactNode } from "react";
+import { useReducer, type ReactNode } from "react";
 import { jobList } from "../data/Task";
-import type { JobType } from "../types/types";
 import { TaskContext } from "./TaskContext";
 import { taskReducer } from "../utility/taskReducer";
 

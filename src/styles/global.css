@@ -38,6 +38,12 @@ body {
     border-radius: 8px;
     color: #ba1a1a;
     align-items: center;
+    padding: 10px 16px;
+    font-size: var(--font-size-sm);
+}
+
+.actionDelete > img {
+    row-gap: 8px;
 }
 
 .header {
@@ -48,6 +54,21 @@ body {
     color: var(--color-required);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
+}
+
+.priorityButton.low.selected {
+    background-color: var(--color-priority-low);
+    color: var(--color-text-low);
+}
+
+.priorityButton.medium.selected {
+    background-color: var(--color-priority-medium);
+    color: var(--color-text-medium);
+}
+
+.priorityButton.high.selected {
+    background-color: var(--color-priority-high);
+    color: var(--color-text-high);
 }
 
 :root {
@@ -99,9 +120,6 @@ body {
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
- 
-  --line-height-tight: 1.2;
-  --line-height-normal: 1.5;
  
   /* Border radius */
   --radius-sm: 4px;
