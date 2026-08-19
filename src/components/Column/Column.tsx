@@ -19,26 +19,32 @@ export const Column = ({ title }: ColumnPorpsType) => {
         throw new Error("Check column component");
 
     const { tasks } = context;
+
+    //console.log("TASK LIST:", tasks)
     const columnTasks = tasks.filter((task) => task.status === title);
+    //console.log("JOB TASKS:", columnTasks);
     const count = columnTasks.length
     return (
         <>
             <div className='columnHeader'>
-                <div className='header columnHeading'>{title} {" "}<span>{count}</span></div>
+                <div className='header columnHeading'>
+                    {title.toUpperCase()}
+                    <span>{count}</span></div>
             </div>
-            {
-                count !== 0 ? (
-                    columnTasks.map((job) => {
-                        return (
-                            <TaskCard key={job.jobId} job={job}
-                            />
-                        );
-                    })
-                ) : (
-                    <EmptyTask />
-                )
-            }
-
+            <div className="cardContainer">
+                {
+                    count !== 0 ? (
+                        columnTasks.map((job) => {
+                            return (
+                                <TaskCard key={job.id} job={job}
+                                />
+                            );
+                        })
+                    ) : (
+                        <EmptyTask />
+                    )
+                }
+            </div>
         </>
     )
 }

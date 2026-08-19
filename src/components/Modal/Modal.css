@@ -30,6 +30,7 @@
 .modalHeader button {
     padding: 4px 4px 4px 10px;
     background: transparent;
+    cursor: pointer;
 }
 
 .modalContent {

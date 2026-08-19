@@ -1,6 +1,7 @@
 import iconWarning from '../../assets/iconWarning.svg'
 import iconDeleteWhite from '../../assets/iconDeleteWhite.svg'
 import './ConfirmModal.css'
+import { Button } from '../FormFields/Button';
 
 type confirModalPropType = {
     title: string;
@@ -17,7 +18,7 @@ export const ConfirmModal = ({ title, message, onClose, handleDeleteTask }: conf
         <>
             <div className='modalOverlay'>
                 <div className="modalContainer">
-                    <div className="modalHeader">
+                    <div className="modalConfirmHeader">
                         <div>
                             <img src={iconWarning} />
                         </div>
@@ -27,11 +28,13 @@ export const ConfirmModal = ({ title, message, onClose, handleDeleteTask }: conf
                         </div>
                     </div>
                     <div className="modalfooter">
-                        <div className='deleteButton'>
-                            <img src={iconDeleteWhite} /><button onClick={handleDeleteTask}>Delete</button>
+                        {/* <div className='deleteButton'> */}
+                        <div>
+                            {/* <button onClick={handleDeleteTask}>Delete</button> */}
+                            <Button variant='delete' onClick={handleDeleteTask}><img src={iconDeleteWhite} />Delete</Button>
                         </div>
-                        <div className="cancelButton">
-                            <button onClick={onClose}>Cancel</button>
+                        <div>
+                            <Button variant='text' onClick={onClose}>Cancle</Button>
                         </div>
 
                     </div>

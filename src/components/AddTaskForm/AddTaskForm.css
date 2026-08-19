@@ -101,12 +101,5 @@ form {
     gap: 8px;
 }
 
-.cancelButton {
-    padding: 8px 16px;
-    border-radius: 8px;
-    color: var(--color-primary-btn);
-    background: transparent;
-    cursor: pointer;
-    font-weight: var(--font-weight-semibold);
-}
+
 

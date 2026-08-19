@@ -5,7 +5,7 @@ import iconUpdated from '../../assets/IconUpdated.svg'
 import iconUpdatedTimer from '../../assets/IconUpdatedTimer.svg'
 
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useContext, useState } from 'react'
+import { useContext, useRef, useState, useEffect } from 'react'
 
 import { TaskContext } from '../../Context/TaskContext'
 import { StatusSelect } from '../../components/FormFields/StatusSelect'
@@ -18,6 +18,10 @@ import { ConfirmModal } from '../../components/ConfirmModal/ConfirmModal'
 
 import type { JobType, TaskStatus } from '../../types/types'
 import type { TaskPriority } from '../../types/types'
+import { TextInput } from '../../components/FormFields/TextInput'
+import { TextArea } from '../../components/FormFields/TextArea'
+import { deleteTask, getTasksbyID, updateTask } from '../../utility/Api/apiService'
+import { Button } from '../../components/FormFields/Button'
 
 export const TaskDetails = () => {
 
@@ -27,24 +31,59 @@ export const TaskDetails = () => {
         throw new Error("Error from TaskDetails component");
     }
 
-    const { tasks, dispatch } = context;
+    const { dispatch } = context;
     const { jobId } = useParams();
 
-    const [showDeleteModal, setShowDeleteModal] = useState(false);
+
+    const textInputRef = useRef<HTMLInputElement>(null);
 
     const statusOptions = [
-        { key: "To-Do", value: "To Do" },
-        { key: "In-Progress", value: "In Progress" },
-        { key: "Completed", value: "Completed" }
+        { key: "todo", value: "To Do" },
+        { key: "in_progress", value: "In Progress" },
+        { key: "completed", value: "Completed" }
     ];
 
-    const filteredTask = tasks.find((task) => task.jobId == Number(jobId))
+    const [task, setTask] = useState<JobType | null>(null);
 
-    const [status, setStatus] = useState<TaskStatus>(filteredTask?.status ?? "To-Do");
-    const [priority, setPriority] = useState<TaskPriority>(filteredTask?.priority ?? "medium");
-    //console.log(`jobID: ${filteredTask?.jobId} Priority: ${filteredTask?.priority}`);
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [status, setStatus] = useState<TaskStatus>("todo");
+    const [priority, setPriority] = useState<TaskPriority>("medium");
+    const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [isEditable, setIsEditable] = useState(false);
+    const [error, setError] = useState("");
 
-    if (!filteredTask) {
+    const fetchTaskById = async () => {
+        try {
+            const filteredTask = await getTasksbyID(Number(jobId));
+            setTask(filteredTask);
+            //console.log("GetByID Task:", filteredTask);
+        }
+        catch (error) {
+            setError("Error Fetching Data with ID, please try again!");
+        }
+    }
+
+    useEffect(() => {
+        fetchTaskById()
+    }, [jobId]);
+
+
+    useEffect(() => {
+        if (isEditable)
+            textInputRef.current?.focus();
+    }, [isEditable])
+
+    useEffect(() => {
+        if (task) {
+            setTitle(task.title);
+            setDescription(task.description);
+            setStatus(task.status);
+            setPriority(task.priority);
+        }
+    }, [task])
+
+    if (!task) {
         return (
             <div className='emptyTask'>
                 <div>
@@ -63,33 +102,60 @@ export const TaskDetails = () => {
         setShowDeleteModal(true);
     }
 
-    const handleDeleteTask = () => {
-        dispatch({
-            type: "REMOVE_TASK",
-            payload: filteredTask.jobId
-        })
-        navigate("/");
+    const handleDeleteTask = async () => {
+        try {
+            await deleteTask(task.id)
+
+            dispatch({
+                type: "REMOVE_TASK",
+                payload: task.id
+            })
+
+            navigate("/");
+        }
+        catch (error) {
+            setError("Couldnot delete the Task, Please try again!");
+            setTimeout(() => {
+                setError("");
+                
+            }, 2000);
+        }
     }
+    const handleUpdateTask = async () => {
 
-    const handleUpdateTask = () => {
-        console.log(`Status: ${status} - Priority: ${priority}`);
+        try {
+            const taskDetails = {
+                title,
+                description,
+                status,
+                priority
+            }
 
-        const updatedJob: JobType = {
-            ...filteredTask, 
-            status: status,
-            priority: priority
+            const updatedJob = await updateTask(taskDetails, task.id)
+
+            dispatch({
+                type: "UPDATE_TASK",
+                payload: updatedJob
+            });
+
+            setIsEditable(false);
+            navigate("/")
+        }
+        catch (error) {
+            setError("Error Updating Task. Something went wrong");
         }
 
-        console.log("Update Job:", updatedJob);
-
-        dispatch({
-            type: "UPDATE_TASK",
-            payload: updatedJob
-        });
-        navigate("/")
     }
 
-    const confimModalwarningMessage = `This action cannot be undone. Are you sure you want to delete "${filteredTask.jobTitle}" ?`
+    const handleCancelEdit = () => {
+        setIsEditable(false);
+        setTitle(task.title);
+        setDescription(task.description);
+        setPriority(task.priority);
+        setStatus(task.status);
+    }
+
+    const confimModalwarningMessage = `This action cannot be undone. Are you sure you want to delete "${task.title}" ?`
     return (
         <>
             {
@@ -107,19 +173,48 @@ export const TaskDetails = () => {
                 <div className="topBarHeader">
                     <Link to="/" ><img src={iconBack} />Back to Board</Link>
                 </div>
-                <button className="actionButton" onClick={handleUpdateTask}>Save Changes</button>
+                <div className="editButton">
+                    {
+                        !isEditable &&
+                        <Button variant='contained' onClick={() => setIsEditable(true)}>Edit</Button>
+                    }
+
+                    {
+                        isEditable && (
+                            <div>
+                                <Button variant='contained' onClick={handleUpdateTask}>Save</Button>
+                                <Button variant='text' onClick={handleCancelEdit}>Cancel</Button>
+                            </div>
+                        )
+                    }
+                </div>
             </div>
+            {
+                error && <p className="errorMessage">{error}</p>
+            }
             <div className='mainContentContainer'>
                 <div className='container'>
                     <div className='primaryContainer'>
                         <div className='titleEdit'>
-                            <p>{filteredTask.jobTitle}</p>
+                            <TextInput
+                                ref={textInputRef}
+                                id={task.id.toString()}
+                                name={task.id.toString()}
+                                type="text"
+                                value={title}
+                                onChange={(e) => setTitle(e.target.value)}
+                                disabled={!isEditable}
+                            />
                         </div>
                         <div className='descriptionEdit'>
-                            <Label htmlFor='description'>DESCRIPTION</Label>
-                            <p>
-                                {filteredTask.jobDescription}
-                            </p>
+                            <TextArea
+                                label="DESCRIPTION"
+                                id={task.id.toString()}
+                                name={task.id.toString()}
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                disabled={!isEditable}
+                            />
                         </div>
                     </div>
                     <div className='sideBarcontainer'>
@@ -131,29 +226,33 @@ export const TaskDetails = () => {
                                     value={status}
                                     options={statusOptions}
                                     onChange={(e) => setStatus(e.target.value as TaskStatus)}
+                                    disabled={!isEditable}
                                 />
                             </div>
                             <div>
                                 <Label htmlFor='priority'>PRIORITY</Label>
-                                <PrioritySelector 
-                                    value={priority} 
-                                    onChange={setPriority} />
+                                <PrioritySelector
+                                    value={priority}
+                                    onChange={setPriority}
+                                    disabled={!isEditable}
+                                />
                             </div>
                         </div>
                         <div className='updatedDetails'>
                             <label htmlFor='details'>DETAILS</label>
                             <div>
                                 <p><img src={iconUpdatedTimer} />{" "}Created</p>
-                                <p>{" "}{filteredTask.lastModified}</p>
+                                <p>{" "}{task.createdAt}</p>
                             </div>
 
                             <div>
                                 <p><img src={iconUpdated} />Updated At</p>
-                                {calculateTimeDifference(filteredTask.lastModified)}
+                                {calculateTimeDifference(task.updatedAt)}
                             </div>
 
                         </div>
-                        <button className='actionDelete' onClick={handleShowDeleteModal}><img src={iconDelete} />{" "}Delete Task</button>
+                        {/* <button className='actionDelete' onClick={handleShowDeleteModal}></button> */}
+                        <Button variant='outlined' onClick={handleShowDeleteModal}><img src={iconDelete} />Delete Task</Button>
                     </div>
                 </div>
             </div>

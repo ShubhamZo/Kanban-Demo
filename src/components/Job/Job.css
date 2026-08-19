@@ -5,3 +5,8 @@
 .jobDescription {
     color: var(--color-text-secondary);
 }
+
+.jobTitle {
+    padding-top: 4px;
+    color: #191c1e;
+}

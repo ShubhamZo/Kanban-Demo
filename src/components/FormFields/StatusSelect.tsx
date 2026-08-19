@@ -8,9 +8,10 @@ type selectPropsType = {
     value: string;
     options: optionPropsType[];
     onChange: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+    disabled?: boolean;
 }
 
-export const StatusSelect = ({ name, value, options, onChange }: selectPropsType) => {
+export const StatusSelect = ({ name, value, options, onChange, disabled }: selectPropsType) => {
     return (
         <>
             <select
@@ -18,6 +19,7 @@ export const StatusSelect = ({ name, value, options, onChange }: selectPropsType
                 name={name}
                 value={value}
                 onChange={onChange}
+                disabled={disabled}
             >
                 {
                     options.map((option) => (

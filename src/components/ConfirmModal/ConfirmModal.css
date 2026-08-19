@@ -15,7 +15,7 @@
     overflow: hidden;
 }
 
-.modalHeader {
+.modalConfirmHeader {
     display: flex;
     justify-content: center;
     padding: 24px 16px 16px 16px;
@@ -43,16 +43,18 @@
     gap: 12px;
     background-color: #F2F4F6;
     overflow: hidden;
+    align-items: center;
 }
 
-.cancelButton > button {
+/* .cancelButton > button {
     padding: 8px;
     border-radius: 8px;
     color: var(--color-primary-btn);
     background: transparent;
     cursor: pointer;
     font-weight: var(--font-weight-semibold);
-}
+} */
+
 
 .deleteButton {
     display: flex;

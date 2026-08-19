@@ -14,7 +14,7 @@ export const TaskCard = ({ job }: TaskCardPropsType) => {
   const navigate = useNavigate();
 
   const handleTaskClick = () => {
-    navigate(`/task-details/${job.jobId}`);
+    navigate(`/task-details/${job.id}`);
   };
 
   return (
@@ -22,7 +22,7 @@ export const TaskCard = ({ job }: TaskCardPropsType) => {
       <div className="cardItems">
         <Badge priority={job.priority} />
         <Job jobList={job} />
-        <Time lastModified={job.lastModified} />
+        <Time lastModified={job.createdAt} />
       </div>
     </div>
   );

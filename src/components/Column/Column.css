@@ -33,17 +33,24 @@
 
 .columnHeader {
     display: flex;
-    padding: 12px;
+    padding: 16px;
     border-bottom: 1px solid #e0e3e5;
     margin-bottom: 10px;
 }
 
 .columnHeading {
-    font-weight: bold;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-md);
+    gap: 8px;
 }
 .columnHeader span {
     background-color: #e0e3e5;
     border-radius: 9999px;
     font-weight: 400;
     font-size: var(--font-size-sm);
+    padding: 2px 8px;
+}
+
+.cardContainer {
+    padding: 12px;
 }

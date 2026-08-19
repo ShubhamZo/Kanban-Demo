@@ -1,3 +1,5 @@
+import { forwardRef } from "react"
+
 type inputPropsType = {
     id: string;
     name: string;
@@ -5,20 +7,24 @@ type inputPropsType = {
     placeholder?: string;
     value: string;
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-
+    disabled?: boolean;
 }
 
-export const TextInput = ({ id, name, type, placeholder, value, onChange} : inputPropsType) => {
+export const TextInput = forwardRef<HTMLInputElement, inputPropsType>(({ id, name, type, placeholder, value, onChange, disabled }, ref) => {
     return (
         <>
             <input
-                type={type} 
+                ref={ref}
+                type={type}
                 id={id}
                 name={name}
                 placeholder={placeholder}
                 value={value}
                 onChange={onChange}
-            /> 
+                disabled={disabled}
+            />
         </>
-    )
+    );
+
 }
+);

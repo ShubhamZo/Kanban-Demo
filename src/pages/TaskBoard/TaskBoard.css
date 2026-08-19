@@ -10,7 +10,7 @@
     padding: 12px 20px;
     border-bottom: 1px solid #e6e6e6;
     box-sizing: border-box;
-    background-color: var(--color-white);
+    background-color: var(--color-bg);
 }
 
 .headerButton {
@@ -27,8 +27,22 @@
 
 .taskContainer  {
     background-color: #F2F4F6;
-    width: 30%;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 10px;
     margin: 5px;
+}
+
+.mainContentTaskBoard {
+    padding: 24px 32px 32px 32px;
+}
+
+.horizantalMainContentTaskBoard {
+    padding-bottom: 62px ;
+}
+
+.horizantalContainer {
+    display: flex;
+    align-items: flex-start;
+    padding-bottom: 16px;
+    gap: 24px;
 }
