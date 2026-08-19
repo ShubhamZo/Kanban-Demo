@@ -26,9 +26,7 @@ export const TopBar = () => {
                 <h2 className="topBarHeader header">Task Board</h2>
                 {/* <button className="actionButton" onClick={handleAddTask}><img src={iconPlus} />Add Task</button> */}
 
-                <Button variant='contained' onClick={handleAddTask}>
-                    <img src={iconPlus} />Add Task
-                </Button>
+                <Button variant='contained' onClick={handleAddTask} imgSrc={iconPlus} text="Add Task" />
             </div>
         </>
     )

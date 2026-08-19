@@ -157,8 +157,8 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
                         </div>
                     </div>
                     <div className="modalFooter">
-                        <Button variant='contained' type='submit'>Create Task</Button>
-                        <Button variant='text' type='button' onClick={resetFields}>Cancel</Button>
+                        <Button variant='contained' type='submit' text="Create"/>
+                        <Button variant='text' type='button' onClick={resetFields} text="Cencel"/>
                     </div>
                 </form>
             </div>

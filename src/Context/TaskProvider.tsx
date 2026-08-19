@@ -2,7 +2,6 @@ import { useEffect, useReducer, type ReactNode } from "react";
 import { TaskContext } from "./TaskContext";
 import { taskReducer } from "../utility/taskReducer";
 import { getTasks } from "../utility/Api/apiService";
-import { jobList } from "../data/Task";
 
 type TaskProviderProps = {
     children: ReactNode;

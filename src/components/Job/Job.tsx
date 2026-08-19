@@ -1,3 +1,4 @@
+import type { TaskPriority } from '../../types/types';
 import './Job.css'
 
 type JobPropsType = {
@@ -5,7 +6,7 @@ type JobPropsType = {
         id: number;
         title: string;
         description: string;
-        priority: 'high' | 'medium' | 'low';
+        priority: TaskPriority
     }
 };
 

@@ -176,14 +176,14 @@ export const TaskDetails = () => {
                 <div className="editButton">
                     {
                         !isEditable &&
-                        <Button variant='contained' onClick={() => setIsEditable(true)}>Edit</Button>
+                        <Button variant='contained' onClick={() => setIsEditable(true)} text="Edit"/>
                     }
 
                     {
                         isEditable && (
                             <div>
-                                <Button variant='contained' onClick={handleUpdateTask}>Save</Button>
-                                <Button variant='text' onClick={handleCancelEdit}>Cancel</Button>
+                                <Button variant='contained' onClick={handleUpdateTask} text="Save"/>
+                                <Button variant='text' onClick={handleCancelEdit} text="Cancel"/>
                             </div>
                         )
                     }
@@ -252,7 +252,7 @@ export const TaskDetails = () => {
 
                         </div>
                         {/* <button className='actionDelete' onClick={handleShowDeleteModal}></button> */}
-                        <Button variant='outlined' onClick={handleShowDeleteModal}><img src={iconDelete} />Delete Task</Button>
+                        <Button variant='outlined' onClick={handleShowDeleteModal} imgSrc={iconDelete} text="Delete Task" />
                     </div>
                 </div>
             </div>

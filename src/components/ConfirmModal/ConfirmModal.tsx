@@ -31,10 +31,10 @@ export const ConfirmModal = ({ title, message, onClose, handleDeleteTask }: conf
                         {/* <div className='deleteButton'> */}
                         <div>
                             {/* <button onClick={handleDeleteTask}>Delete</button> */}
-                            <Button variant='delete' onClick={handleDeleteTask}><img src={iconDeleteWhite} />Delete</Button>
+                            <Button variant='delete' onClick={handleDeleteTask} imgSrc={iconDeleteWhite} text="Delete" />
                         </div>
                         <div>
-                            <Button variant='text' onClick={onClose}>Cancle</Button>
+                            <Button variant='text' onClick={onClose} text="Cancle" />
                         </div>
 
                     </div>
