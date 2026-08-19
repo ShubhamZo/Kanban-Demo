@@ -8,6 +8,8 @@ import './AddTaskForm.css'
 import { useContext, useState, type FormEvent } from 'react'
 import { TaskContext } from '../../Context/TaskContext';
 import type { JobType, TaskStatus } from '../../types/types';
+import { createTask } from '../../utility/Api/apiService';
+import { Button } from '../FormFields/Button';
 
 type addTaskPropsType = {
     onClose: () => void
@@ -16,7 +18,7 @@ type addTaskPropsType = {
 export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
 
     const context = useContext(TaskContext);
-    if(!context) throw new Error("error from addTaskForm");
+    if (!context) throw new Error("error from addTaskForm");
 
     const { dispatch } = context;
 
@@ -28,15 +30,13 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
     const [error, setErrors] = useState<FormErrors>({});
 
     const statusOptions = [
-        { key: "", value: "Select Status" },
-        { key: "To-Do", value: "To Do" },
-        { key: "In-Progress", value: "In Progress" },
-        { key: "Completed", value: "Completed" }
+        { key: "todo", value: "To-Do" },
+        { key: "in_progress", value: "In-Progress" },
+        { key: "completed", value: "Completed" }
     ];
 
-    const handleFormData = (e: FormEvent<HTMLFormElement>) => {
+    const handleFormData = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        //console.log(`form Data: ${title} - ${description} - ${priority} - ${status}`);
 
         const errorMessage = validateFormData({ title, status });
 
@@ -46,22 +46,28 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
             return;
         }
 
-        const newJob: JobType = {
-            jobId: Date.now(),
-            jobTitle: title,
-            jobDescription: description,
-            priority: priority,
-            status: status as TaskStatus,
-            lastModified: new Date().toISOString()
+        try {
+            const newJob = {
+                title: title,
+                description: description,
+                priority: priority,
+                status: status as TaskStatus
+            }
+
+            const createdTask = await createTask(newJob);
+
+            dispatch({
+                type: "ADD_TASK",
+                payload: createdTask
+            });
+
+            resetFields();
+            onClose();
+        }
+        catch (error) {
+            console.log(error)
         }
 
-        dispatch({
-            type: "ADD_TASK",
-            payload: newJob
-        });
-
-        resetFields();
-        onClose();
     };
 
     const resetFields = () => {
@@ -100,7 +106,6 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
                             )
                         }
                     </div>
-
                     <div className="formDescription">
                         <div className="formLabel">
                             <Label htmlFor='description'>Description</Label>
@@ -152,8 +157,8 @@ export const AddTaskForm = ({ onClose }: addTaskPropsType) => {
                         </div>
                     </div>
                     <div className="modalFooter">
-                        <button className='actionButton' type='submit'>Create Task</button>
-                        <button className='cancelButton' type='button' onClick={resetFields}>Cancel</button>
+                        <Button variant='contained' type='submit' text="Create"/>
+                        <Button variant='text' type='button' onClick={resetFields} text="Cencel"/>
                     </div>
                 </form>
             </div>

@@ -1,11 +1,12 @@
+import type { TaskPriority } from '../../types/types';
 import './Job.css'
 
 type JobPropsType = {
     jobList : {
-        jobId: number;
-        jobTitle: string;
-        jobDescription: string;
-        priority: 'high' | 'medium' | 'low'
+        id: number;
+        title: string;
+        description: string;
+        priority: TaskPriority
     }
 };
 
@@ -13,8 +14,8 @@ export const Job = (props : JobPropsType) => {
     return (
         <div className="jobContainer">
             
-            <h3 className="header jobTitle">{props.jobList.jobTitle}</h3>
-            <p className="jobDescription">{props.jobList.jobDescription}</p>
+            <h3 className="jobTitle">{props.jobList.title}</h3>
+            <p className="jobDescription">{props.jobList.description}</p>
         </div>
     )
 }

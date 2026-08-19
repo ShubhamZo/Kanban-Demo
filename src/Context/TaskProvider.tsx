@@ -1,8 +1,7 @@
-import { useState, useReducer, type ReactNode } from "react";
-import { jobList } from "../data/Task";
-import type { JobType } from "../types/types";
+import { useEffect, useReducer, type ReactNode } from "react";
 import { TaskContext } from "./TaskContext";
 import { taskReducer } from "../utility/taskReducer";
+import { getTasks } from "../utility/Api/apiService";
 
 type TaskProviderProps = {
     children: ReactNode;
@@ -10,12 +9,20 @@ type TaskProviderProps = {
 
 export const TaskProvider = ({ children }: TaskProviderProps) => {
 
-    //const [tasks, setTasks] = useState<JobType[]>(jobList);
-    const [tasks, dispatch] = useReducer(taskReducer, jobList);
+    const [tasks, dispatch] = useReducer(taskReducer, []);
 
-    // const dispatch = (task: JobType) => {
-    //     setTasks((prev) => [...prev, task]);
-    // };
+    const fetchTasks = async () => {
+        const getAllTasks = await getTasks();
+        
+        dispatch({
+            type: "SET_TASK",
+            payload: getAllTasks
+        })
+    };
+
+    useEffect(() => {
+        fetchTasks();
+    }, []);
 
     return (
         <TaskContext.Provider value={{ tasks, dispatch }}>

@@ -1,10 +1,14 @@
-export type TaskStatus = "To-Do" | "In-Progress" | "Completed";
+//export type TaskStatus = "To-Do" | "In-Progress" | "Completed";
+export type TaskStatus = "todo" | "in_progress" | "completed";
+export type TaskPriority = 'high' | 'medium' | 'low';
 
 export type JobType = {
-    jobId: number;
+    id: number;
+    title: string;
+    description: string;
+    priority: TaskPriority;
     status: TaskStatus;
-    jobTitle: string;
-    jobDescription: string;
-    priority: 'high' | 'medium' | 'low';
-    lastModified: string;
+    createdAt: string;
+    updatedAt: string;
 };
+

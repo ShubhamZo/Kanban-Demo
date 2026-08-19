@@ -5,9 +5,10 @@ export type Priority = 'low' | 'medium' | 'high';
 type priorityPropsType = {
     value: Priority;
     onChange: (priority: Priority) => void;
+    disabled?: boolean;
 };
 
-export const PrioritySelector = ({ value, onChange }: priorityPropsType) => {
+export const PrioritySelector = ({ value, onChange, disabled }: priorityPropsType) => {
     return (
         <>
             <div className="prioritySelector">
@@ -15,6 +16,7 @@ export const PrioritySelector = ({ value, onChange }: priorityPropsType) => {
                     type="button"
                     className={`priorityButton low ${value === 'low' ? 'selected' : ''}`}
                     onClick={() => onChange('low')}
+                    disabled={disabled}
                 >
                     Low
                 </button>
@@ -23,6 +25,7 @@ export const PrioritySelector = ({ value, onChange }: priorityPropsType) => {
                     type="button"
                     className={`priorityButton medium ${value === 'medium' ? 'selected' : ''}`}
                     onClick={() => onChange('medium')}
+                    disabled={disabled}
                 >
                     Medium
                 </button>
@@ -31,6 +34,7 @@ export const PrioritySelector = ({ value, onChange }: priorityPropsType) => {
                     type="button"
                     className={`priorityButton high ${value === 'high' ? 'selected' : ''}`}
                     onClick={() => onChange('high')}
+                    disabled={disabled}
                 >
                     High
                 </button>

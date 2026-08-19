@@ -2,8 +2,9 @@
     display: flex;
     flex-direction: column;
     background-color: var(--color-white);
-    margin-bottom: 10px;
-    border-radius: 10px;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
 }
 
 .taskCardContainer div {
@@ -36,3 +37,7 @@
     border-radius: 9999px;
     padding: 2px 8px;
 }   
+
+.taskCardContainer:hover {
+    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
+}
