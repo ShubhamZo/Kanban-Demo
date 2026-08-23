@@ -1,3 +1,15 @@
+.taskDetailsMainPage {
+    display: flex;
+    flex-direction: column;
+}
+
+.topBarHeader {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 8px;
+}
+
 .headerTaskDetails {
     display: flex;
     align-items: center;
@@ -15,62 +27,96 @@
     font-weight: var(--font-weight-regular);
 }
 
-.mainContentContainer {
-    padding: 32px;
+.linkText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.backLink {
+    text-decoration: none;
     color: #464555;
+}
+
+.mainContentContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 32px 32px 32px;
+    color: #464555;
+    box-sizing: border-box;
 }
 
 .container {
     display: flex;
     column-gap: 24px;
     row-gap: 24px;
-    padding: 64px;
+    padding-bottom: 64px;
     justify-content: center;
-    align-items: start;
-
+    width: 100%;
+    max-width: 896px;
+    margin-inline: auto;
+    height: auto;
+    box-sizing: border-box;
 }
 
 .primaryContainer {
     display: flex;
+    flex: 7;
     flex-direction: column;
     gap: 24px;
+    width: 100%;
+    min-width: 0;
 }
 
+.titleEdit {
+    width: 100%;
+}
 
 .titleEdit input {
+    width: 100%;
+    box-sizing: border-box;
     font-size: 30px;
     font-weight: bold;
     background-color: #fff;
     border-radius: 12px;
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
     padding: 24px;
     border: none;
-    text-wrap: no-wrap;
 }
 
 .descriptionEdit {
+    width: 100%;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     padding: 16px 16px 16px 24px;
     background-color: #fff;
     border-radius: 12px;
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
+    height: auto;
 }
 
 .descriptionEdit textarea {
     background-color: transparent;
     padding-bottom: 24px;
+    resize: none;
+    width: 100%;
+    height: 100%;
 }
 
 .descriptionEdit > label {
     padding-bottom: 12px;
     color: #464555;
+    font-size: var(--font-weight-semibold);
 }
 
 .sideBarcontainer {
+    flex: 3;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    width: 100%;
+    min-width: 0;
 }
 
 .sideBarcontainer div {
@@ -79,43 +125,47 @@
 }
 
 .updatedDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     background-color: #fff;
     padding: 16px;
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
 }
 
-.updatedDetails>div {
-    padding-top: 16px;
+.updatedDetails > div {
     font-size: var(--font-size-xs);
 }
 
-.updatedDetails>label {
+.updatedDetails > label {
     font-weight: 500;
+    font-size: var(--font-weight-semibold);
 }
 
-
-.topBarHeader {
+.timeUpdateDetails {
     display: flex;
-    align-items: center;
-    white-space: nowrap;
-    gap: 8px;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.timeUpdateContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
 }
 
 .statusPriority {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
     width: 100%;
-    background-color: transparent;
+    background-color: #fff;
+    padding: 16px;
 }
 
-.statusPriority>div {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 16px;
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
+.statusPriority > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .statusPriority select {
@@ -130,12 +180,6 @@
     background-color: rgba(199, 196, 216, 0.3);
 }
 
-.sideBarcontainer {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    width: 300px;
-}
 
 .emptyTask {
     width: 100%;
@@ -154,4 +198,26 @@
     display: flex;
     flex-direction: row-reverse;
     gap: 12px;
+}
+
+@media screen and (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .primaryContainer, .sideBarcontainer {
+        flex: none;
+        gap: 12px
+    }
+
+    .statusPriority, .sideBarcontainer {
+        gap: 12px
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .container {
+        flex-direction: column;
+    }
 }

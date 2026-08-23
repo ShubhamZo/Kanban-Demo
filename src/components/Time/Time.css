@@ -1,11 +1,15 @@
 
 .timeContainer {
     display: flex;
+    justify-content: flex-end;
     align-items: center;
+    height: 30px;
 }
 
 .time {
-    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
     padding-top: 12px;
     padding-right: 10px;
     color: var(--color-text-tertiary);

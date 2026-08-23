@@ -9,6 +9,8 @@
 }
 
 .modalContainer {
+    display: flex;
+    flex-direction: column;
     width: 450px;
     background-color: var(--color-white);
     border-radius: 8px;
@@ -82,3 +84,4 @@
     font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-sm);
 }
+

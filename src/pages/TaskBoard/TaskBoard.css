@@ -1,5 +1,10 @@
-.headerTitle {
-    padding: 10px;
+.taskBoardContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 62px;
+    box-sizing: border-box;
 }
 
 .headerTaskBoard {
@@ -7,37 +12,23 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 12px 20px;
+    padding: 12px 32px;
     border-bottom: 1px solid #e6e6e6;
     box-sizing: border-box;
     background-color: var(--color-bg);
 }
 
-.headerButton {
-    padding: 8px 16px;
-    cursor: pointer;
-}
-
-.taskBoardContainer {
-    display: flex;
-    align-items:start;
-    margin: 20px;
-    padding-bottom: 62px;
-}
-
-.taskContainer  {
-    background-color: #F2F4F6;
-    border-radius: 12px;
-    padding: 10px;
-    margin: 5px;
-}
-
 .mainContentTaskBoard {
-    padding: 24px 32px 32px 32px;
+    padding: 32px;
+    width: 100%;
+    box-sizing: border-box;
+
 }
 
 .horizantalMainContentTaskBoard {
-    padding-bottom: 62px ;
+    padding-bottom: 62px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .horizantalContainer {
@@ -45,4 +36,31 @@
     align-items: flex-start;
     padding-bottom: 16px;
     gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
 }
+
+.taskContainer {
+    background-color: #F2F4F6;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 5px;
+    box-sizing: border-box;
+    flex: 1;
+}
+
+@media screen and (max-width:900px) {
+    .mainContentTaskBoard {
+        padding: 24px;
+    }
+
+    .horizantalContainer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .taskContainer {
+        flex: 1 1 (50% - 12px);
+    }
+}
+

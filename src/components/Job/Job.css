@@ -1,12 +1,37 @@
 .jobContainer {
-    padding: 5px 5px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
 }
 
 .jobDescription {
     color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 18px;
 }
 
 .jobTitle {
-    padding-top: 4px;
+    padding-top: 4px ;
     color: #191c1e;
+    height: auto;
+}
+
+@media screen and ( max-width: 900px) {
+    .jobTitle {
+        font-size: var(--font-size-xs);
+    }
+
+    .jobDescription {
+        font-size: var(--font-size-xxs);
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .jobDescription {
+        flex: none;
+    }
 }

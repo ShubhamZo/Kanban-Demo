@@ -23,7 +23,7 @@ export const TopBar = () => {
                 )
             }
             <div className="topBar">
-                <h2 className="topBarHeader header">Task Board</h2>
+                <h2 className="topBarHeader">Task Board</h2>
                 {/* <button className="actionButton" onClick={handleAddTask}><img src={iconPlus} />Add Task</button> */}
 
                 <Button variant='contained' onClick={handleAddTask} imgSrc={iconPlus} text="Add Task" />

@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 type buttonVarient = "text" | "contained" | "outlined" | "delete";
 
 type buttonPropType = {
@@ -8,12 +6,12 @@ type buttonPropType = {
     imgSrc?: string;
     onClick?: () => void;
     type?: "button" | "submit" | "reset";
-    // children: ReactNode;
+    disabled?: boolean;
 }
 
-export const Button = ({variant, type, text, imgSrc, onClick} : buttonPropType) => {
+export const Button = ({variant, type, text, imgSrc, disabled, onClick} : buttonPropType) => {
     return (
-        <button type={type} className={`button-${variant}`} onClick={onClick} >
+        <button type={type} className={`button-${variant}`} disabled={disabled} onClick={onClick} >
             <img src={imgSrc} />{text}
         </button>
 

@@ -22,7 +22,7 @@ export const TaskCard = ({ job }: TaskCardPropsType) => {
       <div className="cardItems">
         <Badge priority={job.priority} />
         <Job jobList={job} />
-        <Time lastModified={job.createdAt} />
+        <Time lastModified={job.updatedAt} />
       </div>
     </div>
   );

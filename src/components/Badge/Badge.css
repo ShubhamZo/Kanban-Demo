@@ -1,14 +1,16 @@
 .priorityContainer {
     display: flex;
     align-items: center;
-    padding: 10px 10px;
+    height: 28px;
 }
 
-.priority {
-    border-radius: 5px;
-    padding: 3px 8px;
+.priorityContainer > span {
+    align-items: center;
+    border-radius: 4px;
+    padding: 2px 8px;
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-regular);
+    margin-bottom: 10px;
 }
 
 .priorityHigh {

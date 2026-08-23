@@ -8,11 +8,12 @@ type confirModalPropType = {
     message: string;
     onClose: () => void;
     handleDeleteTask: () => void;
+    apiCall: boolean;
 }
 
 
 
-export const ConfirmModal = ({ title, message, onClose, handleDeleteTask }: confirModalPropType) => {
+export const ConfirmModal = ({ title, message, onClose, handleDeleteTask, apiCall }: confirModalPropType) => {
 
     return (
         <>
@@ -28,10 +29,8 @@ export const ConfirmModal = ({ title, message, onClose, handleDeleteTask }: conf
                         </div>
                     </div>
                     <div className="modalfooter">
-                        {/* <div className='deleteButton'> */}
                         <div>
-                            {/* <button onClick={handleDeleteTask}>Delete</button> */}
-                            <Button variant='delete' onClick={handleDeleteTask} imgSrc={iconDeleteWhite} text="Delete" />
+                            <Button variant='delete' onClick={handleDeleteTask} imgSrc={iconDeleteWhite} text={apiCall ? "Deleting.." : "Delete"} disabled={apiCall}/>
                         </div>
                         <div>
                             <Button variant='text' onClick={onClose} text="Cancle" />

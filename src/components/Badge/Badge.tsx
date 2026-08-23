@@ -15,7 +15,7 @@ export const Badge = (props: PriorityPropsType) => {
         priority = "Low"
     return (
         <div className="priorityContainer">
-            <span className={`priority priority${priority}`}>{priority}</span>
+            <span className={`priority${priority}`}>{priority}</span>
         </div>
     )
 }

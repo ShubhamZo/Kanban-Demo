@@ -3,13 +3,13 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 12px 32px;
+   
 }
 
 .topBarHeader {
     margin: 0;
-}
-
-.actionButton {
-    margin: 0;
+    width: auto;
+    height: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
 }

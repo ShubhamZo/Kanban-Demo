@@ -1,12 +1,12 @@
 type LabelPropsType = {
     htmlFor: string
-    children: React.ReactNode;
+    labelText: string;
 }
 
-export const Label = ({ htmlFor, children} : LabelPropsType) => {
+export const Label = ({ htmlFor, labelText} : LabelPropsType) => {
     return (
         <>
-        <label htmlFor={htmlFor}>{children}</label>
+        <label htmlFor={htmlFor}>{labelText}</label>
         </>
     )
 } 

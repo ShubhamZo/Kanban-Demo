@@ -58,7 +58,9 @@ form {
     border-radius: 8px;
     background-color: #F2F4F6;
     border: 1px solid rgba(199, 196, 216, 0.5);
-    padding: 9px 12px 12px 10px;
+    height: 46px;
+    overflow: hidden;
+    /* padding: 9px 12px 12px 10px; */
 }
 
 .formPrioritySelector,

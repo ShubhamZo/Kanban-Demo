@@ -3,41 +3,19 @@
     flex-direction: column;
     background-color: var(--color-white);
     border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 12px;
+    gap: 4px;
+    height: 174px;
 }
-
-.taskCardContainer div {
-    margin: 5px;
-    padding: 5px;
-}
-
-.TaskCardHeader {
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid #e0e3e5;
-    padding: 16px;
-    margin: 8px;
-}
-
-.taskCardHeading {
-    color: var(--color-text-primary);
-}
-
-.taskCardContainerHeader div {
-    margin: 0;
-    padding: 0;
-}
-
-.columnHeader span {
-    margin: 5px;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    background-color: #e0e3e5;
-    border-radius: 9999px;
-    padding: 2px 8px;
-}   
 
 .taskCardContainer:hover {
-    box-shadow: 5px 5px 5px 0px rgba(0, 0, 0, 0.20);
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.20);
+}
+
+.cardItems {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    gap: 4px;
 }

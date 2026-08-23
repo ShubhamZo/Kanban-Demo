@@ -52,7 +52,7 @@ export const getTasksbyID = async (id: number): Promise<JobType> => {
 
 export const createTask = async (task: CreateTaskPropType): Promise<JobType> => {
 
-    const response = await axios.post<CreateTaskResponse>('URL', task);
+    const response = await axios.post<CreateTaskResponse>(URL, task);
 
     return response.data.data;
 }
@@ -66,5 +66,5 @@ export const updateTask = async (task: CreateTaskPropType, id: number): Promise<
 
 export const deleteTask = async (id: number) : Promise<void> => {
 
-    await axios.delete(`${URL}/${id}/1`);
+    await axios.delete(`${URL}/${id}`);
 }
